@@ -25,8 +25,10 @@
     height: 1.6,      // card height multiplier at the very edge
     squeeze: 95,      // horizontal squeeze at the very edge (px)
     squeezePow: 2,    // bend profile exponent
-    splitBase: 0.025, // RGB split at rest (fraction of the squeeze)
-    splitSpeed: 0.11, // extra split at full speed
+    splitBase: 0.07,  // RGB split at rest (fraction of the squeeze) — stronger than on light, black swallows subtle fringes
+    splitSpeed: 0.18, // extra split at full speed
+    fade: 120,        // px over which the cards fade to transparent at each side edge
+    rim: 0.12,       // brightness added to the cards toward the curved edges (0 = off)
     friction: 2.4,    // how quickly momentum settles back to the drift
     maxSpeed: 3000,   // px/s clamp
   };
@@ -59,7 +61,7 @@
     uniform float uH;       // card height (css px)
     uniform float uPad;
     uniform float uPos;     // scroll offset (css px)
-    uniform float uFlat, uS, uK, uPow;
+    uniform float uFlat, uS, uK, uPow, uRim, uFade;
     uniform vec3  uSplit;   // per-channel strength of the horizontal bend
 
     vec4 tap(float sx, float srcY) {
@@ -82,7 +84,12 @@
       vec4 g = tap(p.x + shift * uSplit.g, srcY);
       vec4 b = tap(p.x + shift * uSplit.b, srcY);
       float a = (r.a + g.a + b.a) / 3.0;
-      gl_FragColor = vec4(min(vec3(r.r, g.g, b.b), vec3(a)), a);   // premultiplied
+      vec3 col = vec3(r.r, g.g, b.b);
+      col += a * uRim * t * t;                          // light catching the glass toward the edges
+      col = min(col, vec3(a));
+      // Fade out into the edges instead of a hard cut (premultiplied, so scale everything).
+      float fade = smoothstep(0.0, uFade, p.x) * smoothstep(0.0, uFade, uSize.x - p.x);
+      gl_FragColor = vec4(col, a) * fade;
     }`;
 
   function initGL() {
@@ -111,7 +118,7 @@
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
     U = {};
-    ['uTex', 'uRes', 'uSize', 'uSetW', 'uH', 'uPad', 'uPos', 'uFlat', 'uS', 'uK', 'uPow', 'uSplit']
+    ['uTex', 'uRes', 'uSize', 'uSetW', 'uH', 'uPad', 'uPos', 'uFlat', 'uS', 'uK', 'uPow', 'uRim', 'uFade', 'uSplit']
       .forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
     tex = gl.createTexture();
@@ -176,7 +183,10 @@
       const y = TEX_PAD;
       ctx.fillStyle = cs.borderTopColor;
       roundRect(ctx, x, y, cw, H, radius); ctx.fill();
-      ctx.fillStyle = cs.backgroundColor;
+      const grad = ctx.createLinearGradient(0, y, 0, y + H);
+      grad.addColorStop(0, cs.getPropertyValue('--gc-card-top').trim() || '#232323');
+      grad.addColorStop(1, cs.getPropertyValue('--gc-card-bottom').trim() || '#131313');
+      ctx.fillStyle = grad;
       roundRect(ctx, x + bw, y + bw, cw - 2 * bw, H - 2 * bw, radius - bw); ctx.fill();
 
       const img = card.querySelector('img');
@@ -311,6 +321,8 @@
         gl.uniform1f(U.uS, CFG.height);
         gl.uniform1f(U.uK, CFG.squeeze);
         gl.uniform1f(U.uPow, CFG.squeezePow);
+        gl.uniform1f(U.uRim, CFG.rim);
+        gl.uniform1f(U.uFade, Math.min(CFG.fade, W / 3));
         gl.uniform3f(U.uSplit, 1 + d, 1, 1 - d);          // red bends most, blue least
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

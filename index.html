@@ -3,75 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pay-ins and pay-outs — Solutions</title>
+  <title>We were there when the market opened</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="glass-block.css">
-  <style>
-    html, body { margin: 0; background: #000000; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="glass-cards.css">
 </head>
 <body>
 
-  <!-- ============ GLASS BLOCK: copy from here ============ -->
-  <section class="glass-block" aria-labelledby="gb-heading">
-    <div class="gb-stage">
+  <!-- Figma: Website-Exploration, "Block 36" (383:1674) -->
+  <section class="gc-block" aria-labelledby="gc-title">
 
-      <!-- Light: Figma "Vector 1" (368:1057), progressive blur rebuilt below -->
-      <div class="gb-layer gb-beam" data-gb="beam" aria-hidden="true">
-        <!-- Figma progressive blur (0 → 100) rebuilt as 6 blurred copies cross-faded down the beam -->
-        <div class="gb-beam-img">
-          <img class="gb-beam-layer gb-beam-layer--first" src="assets/light-beam-shape.svg" alt="" style="--blur:0px;--m0:0;--m1:0;--m2:34">
-          <img class="gb-beam-layer gb-beam-layer--mid" src="assets/light-beam-shape.svg" alt="" style="--blur:8px;--m0:0;--m1:34;--m2:69">
-          <img class="gb-beam-layer gb-beam-layer--mid" src="assets/light-beam-shape.svg" alt="" style="--blur:18px;--m0:34;--m1:69;--m2:103">
-          <img class="gb-beam-layer gb-beam-layer--mid" src="assets/light-beam-shape.svg" alt="" style="--blur:30px;--m0:69;--m1:103;--m2:138">
-          <img class="gb-beam-layer gb-beam-layer--mid" src="assets/light-beam-shape.svg" alt="" style="--blur:42px;--m0:103;--m1:138;--m2:172">
-          <img class="gb-beam-layer gb-beam-layer--last" src="assets/light-beam-shape.svg" alt="" style="--blur:50px;--m0:138;--m1:172;--m2:172">
-        </div>
-      </div>
-
-      <div class="gb-layer gb-copy" data-gb="copy">
-        <span class="gb-pill">Solutions</span>
-        <h2 class="gb-title" id="gb-heading"><span style="white-space:nowrap">Pay-ins and</span> <span style="white-space:nowrap">pay-outs,</span><br>one integration</h2>
-        <p class="gb-sub" data-gb="sub">One API, one contract, one set of records for both directions.</p>
-      </div>
-
-      <div class="gb-layer gb-cards">
-        <div class="gb-slot" data-gb="slot">
-
-          <article class="gb-card gb-card--1" data-gb="card1">
-            <div class="gb-card-body" data-gb="body1">
-              <div class="gb-card-text">
-                <h3>Pay-Ins</h3>
-                <p>Players deposit from their own bank account through Interac e-Transfer®. Confirmed in real time, with limits and velocity controls applied before funds land.</p>
-              </div>
-              <a class="gb-btn" href="#pay-ins"><span>Explore</span></a>
-            </div>
-          </article>
-
-          <article class="gb-card gb-card--2" data-gb="card2">
-            <div class="gb-card-body" data-gb="body2">
-              <div class="gb-card-text">
-                <h3>Pay-Outs</h3>
-                <p>Winnings return to the same verified account. Real-time or overnight, single or bulk, with transaction status and settlement reporting you can hand to an auditor.</p>
-              </div>
-              <a class="gb-btn" href="#pay-outs"><span>Explore</span></a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-
-      <div class="gb-veil" data-gb="veil" aria-hidden="true"></div>
-      <div class="gb-ring" data-gb="ring1" aria-hidden="true"></div>
-      <div class="gb-ring gb-ring--2" data-gb="ring2" aria-hidden="true"></div>
-
+    <div class="gc-copy">
+      <h2 class="gc-title" id="gc-title">We were there when the<br><span class="gc-accent">market opened</span></h2>
+      <p class="gc-body">Wyzia has worked with Canada’s iGaming regulators since the first provincial market launched in 2022. Since then we’ve helped operators make the move from unregulated to regulated environments, and we’ve done it enough times to know where the process stalls.</p>
     </div>
+
+    <h3 class="gc-heading" id="gc-heading">What we handle</h3>
+
+    <!-- Curved carousel. The <ul> is the real content (and the no-WebGL fallback);
+         when WebGL is available the cards are painted into the canvas instead. -->
+    <div class="gc-stage" data-gc="stage" tabindex="0" role="region" aria-labelledby="gc-heading">
+      <canvas class="gc-gl" data-gc="canvas" aria-hidden="true"></canvas>
+      <ul class="gc-track" data-gc="track">
+        <li class="gc-card">
+          <img src="assets/file-earmark-text.svg" alt="" width="32" height="32" draggable="false">
+          <p>Registration as a gaming-related supplier in each province</p>
+        </li>
+        <li class="gc-card">
+          <img src="assets/sliders.svg" alt="" width="32" height="32" draggable="false">
+          <p>Controls built to each regulator’s standards for AML, responsible gambling and player protection</p>
+        </li>
+        <li class="gc-card">
+          <img src="assets/shield-check.svg" alt="" width="32" height="32" draggable="false">
+          <p>Reporting and records that satisfy both the provincial regulator and FINTRAC</p>
+        </li>
+      </ul>
+    </div>
+
+    <a class="gc-btn" href="#regulatory-framework"><span>Our regulatory framework</span></a>
   </section>
-  <!-- ============ GLASS BLOCK: to here ============ -->
 
-
-  <script src="glass-block.js"></script>
+  <script src="glass-cards.js"></script>
 </body>
 </html>

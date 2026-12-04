@@ -1,11 +1,14 @@
 /* "What we handle" — curved horizontal carousel. Figma node 383:1674 (Website-Exploration) */
 
 :root {
-  --gc-bg: #ececec;
-  --gc-ink: #000;
+  --gc-bg: #000;
+  --gc-ink: #fff;
   --gc-accent: #ff5900;
-  --gc-card-bg: #dedede;          /* rgba(0,0,0,.06) over #ececec, flattened (the GL texture is opaque) */
-  --gc-card-border: #d0d0d0;
+  /* Dark glass: a faint top-lit gradient and a brighter rim, so the colour split stays
+     visible against black. Opaque on purpose (the GL texture is flattened). */
+  --gc-card-top: #232323;
+  --gc-card-bottom: #131313;
+  --gc-card-border: #444;
 
   --gc-w: min(1090px, calc(100vw - 48px));   /* stage width (design: 1090) */
   --gc-gap: 24px;
@@ -122,7 +125,7 @@ html, body {
   gap: 24px;
   align-items: flex-start;
   text-align: left;
-  background: var(--gc-card-bg);
+  background: linear-gradient(to bottom, var(--gc-card-top), var(--gc-card-bottom));
   border: 1px solid var(--gc-card-border);
   border-radius: 12px;
 }
@@ -139,12 +142,12 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 8px 12px;
-  border: 1px solid #000;
+  border: 1px solid #fff;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
-  color: #000;
+  color: #fff;
   text-decoration: none;
   font-weight: 500;
   font-size: 12px;
